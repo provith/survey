@@ -18,9 +18,8 @@
 :root[data-c=A]{--brand:#0F5B45;--hero:#0F5B45;--hero-ink:#FFFFFF;--hero-sub:#DCEFE6;--acc:#2FB37A;--bg:#F5F7F3;--tile:#E8F3ED;--ink:#10201A;--muted:#4F5D57;--line:#DCE3DD;--m:#0F5B45;--md:#BFE9D3}
 :root[data-c=B]{--brand:#2346E8;--hero:#0C1230;--hero-ink:#FFFFFF;--hero-sub:#C9D0F2;--acc:#19B394;--bg:#F7F8FC;--tile:#EEF1FF;--ink:#0C1230;--muted:#525B7A;--line:#D9DDEC;--m:#2346E8;--md:#C3CEFF}
 :root[data-c=F]{--brand:#172A7A;--hero:#172A7A;--hero-ink:#FFFFFF;--hero-sub:#C9CFEA;--acc:#C9A227;--bg:#F7F8FC;--tile:#F3F4FA;--ink:#0E1433;--muted:#535A78;--line:#DDE0EC;--m:#172A7A;--md:#CBD3F5}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#121014;--card:#1C1A1F;--tile:#27232B;--ink:#EFECF1;--muted:#B5AFBA;--line:#36313B;--m:var(--md)}}
-:root[data-theme=dark]{color-scheme:dark;--bg:#121014;--card:#1C1A1F;--tile:#27232B;--ink:#EFECF1;--muted:#B5AFBA;--line:#36313B;--m:var(--md)}
-:root[data-theme=light]{color-scheme:light}
+:root{color-scheme:light}
+:root[data-mode=dark]{color-scheme:dark;--bg:#121014;--card:#1C1A1F;--tile:#27232B;--ink:#EFECF1;--muted:#B5AFBA;--line:#36313B;--m:var(--md)}
 *{box-sizing:border-box;min-width:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;margin:0}
 .wrap{max-width:1240px;margin:0 auto}
@@ -70,7 +69,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .thanks h2{font-size:32px;margin-bottom:8px}
 .small{font-size:14px;color:var(--muted)}
 footer{padding-block:28px 48px}
-footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+footer .wrap{display:flex;column-gap:24px;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
 .sw{display:flex;align-items:center;gap:4px;font-size:13px;color:var(--muted)}
 .sw button{width:32px;height:32px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);font:600 12px/1 Inter,sans-serif;cursor:pointer}
 .sw button[aria-pressed=true]{border-color:var(--ink);color:var(--ink)}
@@ -113,7 +112,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
 </div>
 </main>
 <section class="band thanks" id="thanks" hidden><div class="wrap"><h2>Thank you!</h2><p class="lead">Your answers are in. You can close this page.</p></div></section>
-<footer class="band"><div class="wrap"><span class="small">Anonymous. Your answers only help us choose a logo.</span><div class="sw" role="group" aria-label="Colour"><span>Colour</span><button type="button" data-c="A">A</button><button type="button" data-c="B">B</button><button type="button" data-c="D">D</button><button type="button" data-c="F">F</button></div></div></footer>
+<footer class="band"><div class="wrap"><span class="small">Anonymous. Your answers only help us choose a logo.</span><div class="sw" role="group" aria-label="Light or dark"><button type="button" data-mode="light" style="width:auto;padding:0 10px">Light</button><button type="button" data-mode="dark" style="width:auto;padding:0 10px">Dark</button></div>
+<div class="sw" role="group" aria-label="Colour"><span>Colour</span><button type="button" data-c="A">A</button><button type="button" data-c="B">B</button><button type="button" data-c="D">D</button><button type="button" data-c="F">F</button></div></div></footer>
 
 <script>
 {
@@ -202,6 +202,10 @@ sending=false;update();note.textContent='Could not send. Check your connection a
 document.addEventListener('input',e=>{if(e.target.matches('input,textarea'))update();});
 function setC(c){document.documentElement.dataset.c=c;document.querySelectorAll('.sw button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.c===c)));}
 document.querySelector('.sw').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setC(b.dataset.c);});
+function setM(m){document.documentElement.dataset.mode=m;document.querySelectorAll('[data-mode]').forEach(b=>{if(b.tagName==='BUTTON')b.setAttribute('aria-pressed',String(b.dataset.mode===m));});try{localStorage.setItem('logo-survey-mode',m);}catch(e){}}
+document.querySelectorAll('button[data-mode]').forEach(b=>b.addEventListener('click',()=>setM(b.dataset.mode)));
+let m0='light';try{m0=localStorage.getItem('logo-survey-mode')||'light';}catch(e){}
+setM(m0);
 setC('D');
 update();
 try{if(localStorage.getItem('logo-survey-done')){document.getElementById('sendnote').textContent='You have already answered on this device. Thanks!';}}catch(e){}
