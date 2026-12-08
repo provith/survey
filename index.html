@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Logo survey</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: strangers asked for a first impression, no sales pitch
+   IDEA a blind taste test: guess what a few marks are for, then pick a favourite
+   PICTURE the marks themselves, drawn large on tiles, labelled only by letter
+   COLOUR direction D by default: saffron band, plum actions, warm cream ground; A, B, F switchable in the footer
+   TYPE Plus Jakarta Sans 800 + Inter
+   LAYOUT title band; step 1 four guess cards with option chips; step 2 ballot grid; step 3 submit panel */
+:root{--brand:#4A1D52;--hero:#F2A922;--hero-ink:#1C1508;--hero-sub:#2E2410;--acc:#D98A0B;--bg:#FFFBF2;--card:#FFFFFF;--tile:#FFF4DC;--ink:#1C1508;--muted:#5E5646;--line:#EDE4CF;--m:#4A1D52;--md:#E9C9EE}
+:root[data-c=A]{--brand:#0F5B45;--hero:#0F5B45;--hero-ink:#FFFFFF;--hero-sub:#DCEFE6;--acc:#2FB37A;--bg:#F5F7F3;--tile:#E8F3ED;--ink:#10201A;--muted:#4F5D57;--line:#DCE3DD;--m:#0F5B45;--md:#BFE9D3}
+:root[data-c=B]{--brand:#2346E8;--hero:#0C1230;--hero-ink:#FFFFFF;--hero-sub:#C9D0F2;--acc:#19B394;--bg:#F7F8FC;--tile:#EEF1FF;--ink:#0C1230;--muted:#525B7A;--line:#D9DDEC;--m:#2346E8;--md:#C3CEFF}
+:root[data-c=F]{--brand:#172A7A;--hero:#172A7A;--hero-ink:#FFFFFF;--hero-sub:#C9CFEA;--acc:#C9A227;--bg:#F7F8FC;--tile:#F3F4FA;--ink:#0E1433;--muted:#535A78;--line:#DDE0EC;--m:#172A7A;--md:#CBD3F5}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#121014;--card:#1C1A1F;--tile:#27232B;--ink:#EFECF1;--muted:#B5AFBA;--line:#36313B;--m:var(--md)}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#121014;--card:#1C1A1F;--tile:#27232B;--ink:#EFECF1;--muted:#B5AFBA;--line:#36313B;--m:var(--md)}
+:root[data-theme=light]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;margin:0}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.top{background:var(--hero);color:var(--hero-ink);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 40px);padding-bottom:36px}
+h1{font:800 clamp(32px,4.4vw,50px)/1.05 'Plus Jakarta Sans',sans-serif;letter-spacing:-.02em;margin:0 0 12px}
+.top p{margin:0;max-width:680px;font-size:17px;color:var(--hero-sub)}
+.top b{color:var(--hero-ink)}
+h2{font:800 24px/1.2 'Plus Jakarta Sans',sans-serif;margin:0}
+.lead{margin:6px 0 18px;color:var(--muted)}
+section{padding-block:32px 8px}
+.guesses{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.gcard{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;align-items:start}
+.gcard .tile{width:120px}
+.q{font-size:14px;font-weight:700;margin:0 0 8px}
+.qs{display:flex;flex-direction:column;gap:14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:500 14px/1 Inter,sans-serif;cursor:pointer}
+.chip:hover{border-color:var(--brand)}
+.chip[aria-pressed=true]{background:var(--brand);border-color:var(--brand);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.card.on{border-color:var(--acc);box-shadow:0 0 0 3px var(--acc)}
+.tile{background:var(--tile);border-radius:12px;aspect-ratio:1/1;display:grid;place-items:center;position:relative}
+.tile svg{width:62%;height:62%}
+.word{display:flex;align-items:baseline;font:800 clamp(20px,2.4vw,32px)/1 'Plus Jakarta Sans',sans-serif;letter-spacing:-.03em;color:var(--m)}
+.gcard .word{font-size:22px}
+.word svg{width:.54em;height:.63em}
+.letter{position:absolute;top:8px;left:10px;font:800 15px/1 'Plus Jakarta Sans',sans-serif;color:var(--muted)}
+label{font-size:14px;font-weight:600}
+input,textarea{font:16px Inter,sans-serif;width:100%;min-height:44px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+textarea{min-height:84px;resize:vertical}
+.field{display:flex;flex-direction:column;gap:6px}
+.pick{min-height:44px;border-radius:12px;border:1px solid var(--brand);background:transparent;color:var(--m);font:600 14px/1.2 Inter,sans-serif;cursor:pointer;padding:0 8px}
+.pick:hover{background:var(--tile)}
+.card.on .pick{background:var(--brand);color:#fff}
+.card.two .pick{border-style:dashed}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}
+.summary{grid-column:1/-1;margin:0;color:var(--muted)}
+.summary b{color:var(--ink)}
+.go{grid-column:1/-1;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:12px;background:var(--brand);color:#fff;font:600 16px/1 Inter,sans-serif;text-decoration:none}
+.btn{border:0;cursor:pointer}
+.btn:disabled{opacity:.45;cursor:default}
+.thanks{padding-block:64px;text-align:center}
+.thanks h2{font-size:32px;margin-bottom:8px}
+.small{font-size:14px;color:var(--muted)}
+footer{padding-block:28px 48px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+.sw{display:flex;align-items:center;gap:4px;font-size:13px;color:var(--muted)}
+.sw button{width:32px;height:32px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);font:600 12px/1 Inter,sans-serif;cursor:pointer}
+.sw button[aria-pressed=true]{border-color:var(--ink);color:var(--ink)}
+@media(max-width:1000px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.guesses{grid-template-columns:1fr}}
+@media(max-width:640px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.card{padding:10px}.panel{grid-template-columns:1fr}.pick{font-size:13px}.gcard{grid-template-columns:1fr}.gcard .tile{width:120px}}
+</style>
+</head>
+<body>
+
+<header class="band top">
+<div class="wrap">
+<h1>Provith is choosing a logo</h1>
+<p>We want your honest first impression. There are no right answers. It takes about 2 minutes, and <b>we don't ask for your name or email</b>.</p>
+</div>
+</header>
+
+<main class="band" id="main">
+<div class="wrap">
+<section>
+<h2>1. First impressions</h2>
+<p class="lead">Here are 4 of the 12 logos, chosen at random for you. Go with your gut.</p>
+<div class="guesses" id="guesses"></div>
+</section>
+
+<section>
+<h2>2. Pick your favourite</h2>
+<p class="lead">Tap once for your favourite. Tap a different one to add a second choice. Tap again to undo.</p>
+<div class="grid" id="grid"></div>
+</section>
+
+<section>
+<h2>3. Send your answers</h2>
+<div class="panel">
+<p class="summary" id="summary">Pick a favourite in step 2 first.</p>
+<div class="field"><label for="country">Where are you based? (optional)</label><input id="country" autocomplete="country-name" placeholder="Country"></div>
+<div class="field"><label for="other">Anything else? (optional)</label><textarea id="other" placeholder="What you liked, what felt off"></textarea></div>
+<div class="go"><button class="btn" id="send" type="button" disabled>Submit my answers</button><span class="small" id="sendnote" role="status"></span></div>
+</div>
+</section>
+</div>
+</main>
+<section class="band thanks" id="thanks" hidden><div class="wrap"><h2>Thank you!</h2><p class="lead">Your answers are in. You can close this page.</p></div></section>
+<footer class="band"><div class="wrap"><span class="small">Anonymous. Your answers only help us choose a logo.</span><div class="sw" role="group" aria-label="Colour"><span>Colour</span><button type="button" data-c="A">A</button><button type="button" data-c="B">B</button><button type="button" data-c="D">D</button><button type="button" data-c="F">F</button></div></div></footer>
+
+<script>
+{
+const FORM={post:'https://docs.google.com/forms/d/e/1FAIpQLSf3OvWoskKCI_nMvpSiXB2mcu7vRXbWHop1GkmD1-0ZtR75NQ/formResponse',fields:{fav:'entry.1303158099',second:'entry.1518896709',guesses:'entry.528987274',country:'entry.712108239',other:'entry.199704249'}};
+const L=[['A','ledger'],['B','eye'],['C','hybrid'],['D','signed'],['E','doc'],['F','tickv'],['G','stage'],['H','pv'],['I','receipt'],['J','with'],['K','flow'],['L','proven']];
+const CATS=['Banking or payments','Accounting or bookkeeping','Project or building work','Shopping','Health','Travel','Messaging or social','Education','Something else'];
+const WORDS=['Trustworthy','Modern','Friendly','Serious','Premium','Playful','Confusing','Cheap'];
+const P='M28 10H56A27 27 0 0 1 56 64H44V82A8 8 0 0 1 36 90H28A8 8 0 0 1 20 82V18A8 8 0 0 1 28 10Z';
+const R='M28 10H56A27 27 0 0 1 56 64H44V90L38 84L32 90L26 84L20 90V18A8 8 0 0 1 28 10Z';
+const tick=k=>`<path d="M41 38L51 48L69 29" fill="none" stroke="${k}" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>`;
+const st=(d,c,w)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const bar=(x,y,w,c)=>`<rect x="${x}" y="${y}" width="${w}" height="9" rx="4.5" fill="${c}"/>`;
+const f='var(--m)',k='var(--tile)',a='var(--acc)';
+function mark(id){
+if(id==='tickv')return `<span class="word" role="img" aria-label="logo">Pro<svg viewBox="0 0 60 70" aria-hidden="true">${st('M7 42L23 62L53 7',a,11)}</svg>ith</span>`;
+const b={
+proven:`<path fill="${f}" d="${P}"/>`+tick(k),
+receipt:`<path fill="${f}" d="${R}"/><rect x="46" y="26" width="22" height="6" rx="3" fill="${k}"/><rect x="46" y="40" width="13" height="6" rx="3" fill="${k}"/>`,
+ledger:bar(20,10,42,f)+bar(20,22.5,54,f)+bar(20,35,16,f)+bar(54,35,20,f)+bar(20,47.5,54,f)+bar(20,60,42,f)+bar(20,72.5,16,f)+bar(20,85,16,a),
+stage:st('M30 86V16H54A22 22 0 0 1 54 60H48',f,10)+`<circle cx="30" cy="86" r="7" fill="${k}" stroke="${f}" stroke-width="5"/><circle cx="76" cy="38" r="6" fill="${k}" stroke="${f}" stroke-width="5"/><circle cx="45" cy="60" r="8.5" fill="${a}"/>`,
+with:`<rect x="20" y="10" width="22" height="80" rx="8" fill="${f}"/><path fill="${a}" fill-rule="evenodd" d="M34 10H56A27 27 0 0 1 56 64H34Z M46 24H56A13 13 0 0 1 56 50H46Z"/><rect x="34" y="10" width="8" height="54" fill="${f}" opacity=".55"/>`,
+hybrid:`<path fill="${f}" d="${R}"/>`+tick(k),
+signed:st('M31 76C30 56 29 34 31 15C50 8 77 13 75 33C73 51 51 55 35 48',f,9)+st('M14 84Q38 90 60 85L67 91L86 68',a,7),
+pv:st('M22 31V88',f,11)+`<circle cx="40" cy="49" r="17" fill="none" stroke="${f}" stroke-width="11"/>`+st('M55 53L67 67L88 25',a,11),
+eye:`<path fill="${f}" d="${P}"/><path d="M42 37Q56 23 72 37Q56 51 42 37Z" fill="${k}"/><circle cx="57" cy="37" r="5.5" fill="${f}"/>`,
+flow:st('M28 88V14H52A23 23 0 0 1 75 35',f,10)+st('M67 29L75 38L83 29',f,8)+st('M75 44A20 20 0 0 1 54 60H41',a,10)+st('M47 52L38 60L47 68',a,8),
+doc:`<path fill="${f}" d="M28 10H60L80 30V56A8 8 0 0 1 72 64H44V82A8 8 0 0 1 36 90H28A8 8 0 0 1 20 82V18A8 8 0 0 1 28 10Z"/><path fill="${a}" d="M60 10V24A6 6 0 0 0 66 30H80Z"/><rect x="46" y="38" width="24" height="5.5" rx="2.75" fill="${k}"/><rect x="46" y="48" width="15" height="5.5" rx="2.75" fill="${k}"/>`
+}[id];
+return `<svg viewBox="0 0 100 100" role="img" aria-label="logo">${b}</svg>`;
+}
+const shuffle=x=>{const o=x.slice();for(let i=o.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[o[i],o[j]]=[o[j],o[i]];}return o;};
+const by=l=>L.find(x=>x[0]===l);
+const ia=shuffle(['I','A'])[0];
+const four=shuffle([by('C'),by(ia)].concat(shuffle(L.filter(x=>!['C','J','B','I','A'].includes(x[0]))).slice(0,2)));
+const g={};four.forEach(([l])=>g[l]={cat:'',words:[],other:''});
+const chip=(l,kind,v)=>`<button type="button" class="chip" data-l="${l}" data-k="${kind}" data-v="${v}" aria-pressed="false">${v}</button>`;
+document.getElementById('guesses').innerHTML=four.map(([l,id])=>`<div class="gcard"><div class="tile"><span class="letter">${l}</span>${mark(id)}</div><div class="qs">
+<div><p class="q">Logo ${l}: what do you think it's for?</p><div class="chips" role="group" aria-label="Logo ${l} category">${CATS.map(c=>chip(l,'cat',c)).join('')}</div>
+<div class="field" id="o-${l}" hidden style="margin-top:8px"><label for="t-${l}">What else?</label><input id="t-${l}" data-l="${l}" maxlength="100"></div></div>
+<div><p class="q">Which words fit? Pick up to 2</p><div class="chips" role="group" aria-label="Logo ${l} words">${WORDS.map(w=>chip(l,'words',w)).join('')}</div></div>
+</div></div>`).join('');
+document.getElementById('guesses').addEventListener('click',e=>{
+const b=e.target.closest('.chip');if(!b)return;
+const s=g[b.dataset.l],v=b.dataset.v;
+if(b.dataset.k==='cat'){s.cat=s.cat===v?'':v;document.getElementById('o-'+b.dataset.l).hidden=s.cat!=='Something else';}
+else{const i=s.words.indexOf(v);if(i>=0)s.words.splice(i,1);else{s.words.push(v);if(s.words.length>2)s.words.shift();}}
+document.querySelectorAll(`.chip[data-l="${b.dataset.l}"]`).forEach(c=>c.setAttribute('aria-pressed',c.dataset.k==='cat'?String(c.dataset.v===s.cat):String(s.words.includes(c.dataset.v))));
+update();
+});
+const grid=document.getElementById('grid');
+grid.innerHTML=shuffle(L).map(([l,id])=>`<div class="card" data-l="${l}"><div class="tile"><span class="letter">${l}</span>${mark(id)}</div><button class="pick" type="button" aria-pressed="false">Logo ${l}</button></div>`).join('');
+let fav=null,second=null;
+grid.addEventListener('click',e=>{
+const b=e.target.closest('.pick');if(!b)return;
+const l=b.closest('.card').dataset.l;
+if(l===fav){fav=second;second=null;}else if(l===second){second=null;}else if(!fav){fav=l;}else{second=l;}
+update();
+});
+function answers(){
+const gs=four.map(([l])=>{const s=g[l];const o=document.getElementById('t-'+l).value.trim();const cat=s.cat==='Something else'&&o?'Something else: '+o:(s.cat||'no answer');return l+': '+cat+(s.words.length?' ['+s.words.join(', ')+']':'');}).join(' | ');
+return {fav:fav||'',second:second||'',guesses:gs,country:document.getElementById('country').value.trim(),other:document.getElementById('other').value.trim()};
+}
+function update(){
+grid.querySelectorAll('.card').forEach(c=>{const l=c.dataset.l,b=c.querySelector('.pick');c.classList.toggle('on',l===fav||l===second);c.classList.toggle('two',l===second);b.setAttribute('aria-pressed',String(l===fav||l===second));b.textContent=l===fav?'Favourite ✓':l===second?'Second ✓':'Logo '+l;});
+const s=document.getElementById('summary');
+s.textContent='';
+if(!fav){s.textContent='Pick a favourite in step 2 first.';}
+else{s.append('Your favourite: ');const b1=document.createElement('b');b1.textContent='Logo '+fav;s.append(b1);if(second){s.append(' · second choice: ');const b2=document.createElement('b');b2.textContent='Logo '+second;s.append(b2);}}
+document.getElementById('send').disabled=!fav||sending;
+}
+let sending=false;
+document.getElementById('send').addEventListener('click',async()=>{
+if(!fav||sending)return;
+sending=true;update();
+const note=document.getElementById('sendnote');note.textContent='Sending…';
+const body=new URLSearchParams();
+for(const [key,val] of Object.entries(answers())){if(val)body.set(FORM.fields[key],val);}
+try{
+await fetch(FORM.post,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/x-www-form-urlencoded'},body});
+try{localStorage.setItem('logo-survey-done','1');}catch(e){}
+document.getElementById('main').hidden=true;document.getElementById('thanks').hidden=false;window.scrollTo(0,0);
+}catch(e){
+sending=false;update();note.textContent='Could not send. Check your connection and try again.';
+}
+});
+document.addEventListener('input',e=>{if(e.target.matches('input,textarea'))update();});
+function setC(c){document.documentElement.dataset.c=c;document.querySelectorAll('.sw button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.c===c)));}
+document.querySelector('.sw').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setC(b.dataset.c);});
+setC('D');
+update();
+try{if(localStorage.getItem('logo-survey-done')){document.getElementById('sendnote').textContent='You have already answered on this device. Thanks!';}}catch(e){}
+}
+</script>
+</body>
+</html>
